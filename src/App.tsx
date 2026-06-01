@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import Navbar from './components/Navbar';
 import Capabilities from './components/Capabilities';
 import ProjectShowcase from './components/ProjectShowcase';
@@ -84,30 +85,55 @@ export default function App() {
             <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-white"></div>
           </div>
 
-          <div className="max-w-5xl px-6 relative z-10 py-20 flex flex-col items-center justify-center space-y-10">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-5xl px-6 relative z-10 py-20 flex flex-col items-center justify-center space-y-10"
+          >
             
             {/* Innovation Badge Tag */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-blue-50/50">
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/20 bg-blue-50/50"
+            >
               <span className="h-2 w-2 rounded-full bg-primary animate-pulse"></span>
               <span className="text-primary font-sans text-xs font-bold uppercase tracking-[0.25em] font-mono">
                 Innovation Labs 2024
               </span>
-            </div>
+            </motion.div>
 
             {/* Title heading matches exact typography guidelines */}
-            <h1 className="font-sans text-5xl sm:text-7xl lg:text-8xl font-black text-gray-950 leading-[0.95] tracking-tighter uppercase max-w-4xl">
+            <motion.h1 
+              initial={{ letterSpacing: "-0.04em", opacity: 0, y: 15 }}
+              animate={{ letterSpacing: "-0.02em", opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.8, ease: "easeOut" }}
+              className="font-sans text-5xl sm:text-7xl lg:text-8xl font-black text-gray-950 leading-[0.95] tracking-tighter uppercase max-w-4xl"
+            >
               PRECISION IN <br className="hidden sm:block" />
               EVERY <span className="text-primary italic font-serif lowercase tracking-normal">PIXEL</span>
-            </h1>
+            </motion.h1>
 
             {/* Sub-text Slogan wrapper */}
-            <p className="font-sans text-base sm:text-lg lg:text-xl text-gray-500 font-medium max-w-2xl leading-relaxed">
+            <motion.p 
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.6 }}
+              className="font-sans text-base sm:text-lg lg:text-xl text-gray-500 font-medium max-w-2xl leading-relaxed"
+            >
               We engineer high-performance digital ecosystems for global industry leaders. <br className="hidden md:block"/>
               Scalable architecture meets relentless aesthetic precision.
-            </p>
+            </motion.p>
 
             {/* CTAs Button Row wrapper */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            <motion.div 
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
+            >
               <button 
                 type="button"
                 onClick={() => setIsSchedulerOpen(true)}
@@ -122,8 +148,8 @@ export default function App() {
               >
                 VIEW PORTFOLIO
               </button>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
 
         {/* SECTION 2: CORE CAPABILITIES PANEL */}
@@ -137,7 +163,13 @@ export default function App() {
 
         {/* SECTION 5: FINAL UPGRADE CALL TO ACTION PANEL matches screenshot layout */}
         <section className="py-24 max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="bg-primary p-12 sm:p-20 rounded-lg text-center relative overflow-hidden shadow-2xl space-y-8">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.96, y: 30 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="bg-primary p-12 sm:p-20 rounded-lg text-center relative overflow-hidden shadow-2xl space-y-8"
+          >
             {/* Subtle background graphics decoration */}
             <div className="absolute -right-16 -top-16 w-80 h-80 bg-white/5 rounded-full blur-xl pointer-events-none select-none"></div>
             <div className="absolute -left-16 -bottom-16 w-80 h-80 bg-white/5 rounded-full blur-xl pointer-events-none select-none"></div>
@@ -158,7 +190,7 @@ export default function App() {
             >
               Consult an Expert
             </button>
-          </div>
+          </motion.div>
         </section>
 
       </main>

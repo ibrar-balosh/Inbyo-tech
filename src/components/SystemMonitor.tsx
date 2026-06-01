@@ -18,12 +18,12 @@ export default function SystemMonitor() {
   const [isScanning, setIsScanning] = useState<boolean>(false);
   const [uptimePercentage, setUptimePercentage] = useState<number>(99.98);
 
-  const consoleEndRef = useRef<HTMLDivElement>(null);
+  const terminalContainerRef = useRef<HTMLDivElement>(null);
 
-  // Auto scroll terminal logs
+  // Auto scroll terminal logs within its dedicated container
   useEffect(() => {
-    if (consoleEndRef.current) {
-      consoleEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (terminalContainerRef.current) {
+      terminalContainerRef.current.scrollTop = terminalContainerRef.current.scrollHeight;
     }
   }, [terminalLogs]);
 
@@ -303,14 +303,16 @@ export default function SystemMonitor() {
               </div>
 
               {/* Console log window */}
-              <div className="h-28 overflow-y-auto bg-gray-950 rounded p-3 text-[10px] font-mono text-blue-400/90 space-y-1.5 scroll-smooth border border-gray-900">
+              <div 
+                ref={terminalContainerRef}
+                className="h-28 overflow-y-auto bg-gray-950 rounded p-3 text-[10px] font-mono text-blue-400/90 space-y-1.5 scroll-smooth border border-gray-900"
+              >
                 {terminalLogs.map((log, index) => (
                   <div key={index} className="leading-normal break-all">
                     <span className="text-green-500 mr-1.5">&gt;</span>
                     {log}
                   </div>
                 ))}
-                <div ref={consoleEndRef} />
               </div>
             </div>
 

@@ -10,6 +10,8 @@ import { FOOTER_BG, SYSTEM_LOGO } from '../data';
 interface FooterProps {
   onContactClick: () => void;
   onSectionClick: (id: string) => void;
+  currentPage: string;
+  onPageChange: (page: string) => void;
 }
 
 interface LocationObj {
@@ -19,7 +21,7 @@ interface LocationObj {
   latency: string;
 }
 
-export default function Footer({ onContactClick, onSectionClick }: FooterProps) {
+export default function Footer({ onContactClick, onSectionClick, currentPage, onPageChange }: FooterProps) {
   const [locationsOpen, setLocationsOpen] = useState(false);
   const [selectedOffice, setSelectedOffice] = useState<string>('Silicon Valley');
   const [modalTitle, setModalTitle] = useState<string>('');
@@ -72,7 +74,10 @@ export default function Footer({ onContactClick, onSectionClick }: FooterProps) 
           
           {/* Logo and Tagline Column */}
           <div className="max-w-sm space-y-6">
-            <div className="flex items-center gap-3">
+            <div 
+              onClick={() => onPageChange('home')}
+              className="flex items-center gap-3 cursor-pointer hover:opacity-90 transition-opacity"
+            >
               <img 
                 alt="Inbyo Tech Logo" 
                 className="h-8 w-8 object-contain" 
@@ -92,7 +97,7 @@ export default function Footer({ onContactClick, onSectionClick }: FooterProps) 
             <div className="flex gap-3">
               <button 
                 type="button"
-                onClick={onContactClick}
+                onClick={() => onPageChange('contact')}
                 className="w-10 h-10 rounded bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-primary hover:border-primary transition-all cursor-pointer shadow-sm"
                 title="Email Us"
               >
@@ -118,13 +123,13 @@ export default function Footer({ onContactClick, onSectionClick }: FooterProps) 
                 Services
               </h5>
               <div className="flex flex-col gap-3 text-sm font-semibold text-gray-500">
-                <button type="button" onClick={() => onSectionClick('services')} className="hover:text-primary text-left cursor-pointer">
+                <button type="button" onClick={() => onPageChange('services')} className="hover:text-primary text-left cursor-pointer">
                   Cloud Infrastructure
                 </button>
-                <button type="button" onClick={() => onSectionClick('services')} className="hover:text-primary text-left cursor-pointer">
+                <button type="button" onClick={() => onPageChange('services')} className="hover:text-primary text-left cursor-pointer">
                   Custom Dev
                 </button>
-                <button type="button" onClick={() => onSectionClick('services')} className="hover:text-primary text-left cursor-pointer">
+                <button type="button" onClick={() => onPageChange('services')} className="hover:text-primary text-left cursor-pointer">
                   AI & ML
                 </button>
               </div>
@@ -136,10 +141,13 @@ export default function Footer({ onContactClick, onSectionClick }: FooterProps) 
                 Company
               </h5>
               <div className="flex flex-col gap-3 text-sm font-semibold text-gray-500">
-                <button type="button" onClick={() => onSectionClick('advantage')} className="hover:text-primary text-left cursor-pointer">
+                <button type="button" onClick={() => onPageChange('about')} className="hover:text-primary text-left cursor-pointer">
                   About Us
                 </button>
-                <button type="button" onClick={onContactClick} className="hover:text-primary text-left cursor-pointer">
+                <button type="button" onClick={() => onPageChange('blog')} className="hover:text-primary text-left cursor-pointer">
+                  Blog
+                </button>
+                <button type="button" onClick={() => onPageChange('contact')} className="hover:text-primary text-left cursor-pointer">
                   Careers
                 </button>
                 <button type="button" onClick={() => onSectionClick('work')} className="hover:text-primary text-left cursor-pointer">

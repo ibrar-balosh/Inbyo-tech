@@ -10,9 +10,11 @@ import { SYSTEM_LOGO, CAPABILITIES, PROJECTS } from '../data';
 interface NavbarProps {
   onContactClick: () => void;
   onSectionClick: (sectionId: string) => void;
+  currentPage: string;
+  onPageChange: (page: string) => void;
 }
 
-export default function Navbar({ onContactClick, onSectionClick }: NavbarProps) {
+export default function Navbar({ onContactClick, onSectionClick, currentPage, onPageChange }: NavbarProps) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -35,7 +37,7 @@ export default function Navbar({ onContactClick, onSectionClick }: NavbarProps) 
         
         {/* Brand Logo and Name */}
         <div 
-          onClick={() => onSectionClick('hero')} 
+          onClick={() => onPageChange('home')} 
           className="flex cursor-pointer items-center gap-3 transition-opacity hover:opacity-90"
           id="nav-logo"
         >
@@ -53,32 +55,49 @@ export default function Navbar({ onContactClick, onSectionClick }: NavbarProps) 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-10">
           <button 
-            onClick={() => onSectionClick('services')}
-            className="font-sans text-[15px] font-semibold text-gray-600 hover:text-primary transition-colors cursor-pointer"
+            onClick={() => onPageChange('home')}
+            className={`font-sans text-[15px] font-semibold transition-colors cursor-pointer ${
+              currentPage === 'home' ? 'text-primary' : 'text-gray-600 hover:text-primary'
+            }`}
+            id="nav-link-home"
+          >
+            Home
+          </button>
+          <button 
+            onClick={() => onPageChange('services')}
+            className={`font-sans text-[15px] font-semibold transition-colors cursor-pointer ${
+              currentPage === 'services' ? 'text-primary' : 'text-gray-600 hover:text-primary'
+            }`}
             id="nav-link-services"
           >
             Services
           </button>
           <button 
-            onClick={() => onSectionClick('work')}
-            className="font-sans text-[15px] font-semibold text-gray-600 hover:text-primary transition-colors cursor-pointer"
-            id="nav-link-work"
+            onClick={() => onPageChange('about')}
+            className={`font-sans text-[15px] font-semibold transition-colors cursor-pointer ${
+              currentPage === 'about' ? 'text-primary' : 'text-gray-600 hover:text-primary'
+            }`}
+            id="nav-link-about"
           >
-            Work
+            About Us
           </button>
           <button 
-            onClick={() => onSectionClick('advantage')}
-            className="font-sans text-[15px] font-semibold text-gray-600 hover:text-primary transition-colors cursor-pointer"
-            id="nav-link-advantage"
+            onClick={() => onPageChange('blog')}
+            className={`font-sans text-[15px] font-semibold transition-colors cursor-pointer ${
+              currentPage === 'blog' ? 'text-primary' : 'text-gray-600 hover:text-primary'
+            }`}
+            id="nav-link-blog"
           >
-            Advantage
+            Blog
           </button>
           <button 
-            onClick={() => onSectionClick('system-monitor')}
-            className="font-sans text-[15px] font-semibold text-gray-600 hover:text-primary transition-colors cursor-pointer"
-            id="nav-link-monitor"
+            onClick={() => onPageChange('contact')}
+            className={`font-sans text-[15px] font-semibold transition-colors cursor-pointer ${
+              currentPage === 'contact' ? 'text-primary' : 'text-gray-600 hover:text-primary'
+            }`}
+            id="nav-link-contact"
           >
-            Live Status
+            Contact
           </button>
         </nav>
 
@@ -95,14 +114,14 @@ export default function Navbar({ onContactClick, onSectionClick }: NavbarProps) 
             <Search className="h-5 w-5" />
           </button>
 
-          {/* Contact CTA */}
+          {/* Get Started CTA */}
           <button 
             type="button"
             onClick={onContactClick}
             className="hidden sm:inline-flex items-center justify-center bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded text-sm font-bold shadow-md hover:shadow-lg hover:shadow-primary/20 transition-all cursor-pointer tracking-tight"
-            id="btn-nav-contact"
+            id="btn-nav-getstarted"
           >
-            Contact Us
+            Get Started
           </button>
 
           {/* Mobile Menu Toggle */}
@@ -122,38 +141,38 @@ export default function Navbar({ onContactClick, onSectionClick }: NavbarProps) 
         <div className="md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-3 shadow-lg absolute w-full left-0 animate-fadeIn animate-duration-200">
           <button 
             type="button"
-            onClick={() => { onSectionClick('services'); setMobileMenuOpen(false); }}
+            onClick={() => { onPageChange('home'); setMobileMenuOpen(false); }}
             className="block w-full text-left py-2 font-semibold text-gray-700 hover:text-primary"
           >
-            Services & capabilities
+            Home
           </button>
           <button 
             type="button"
-            onClick={() => { onSectionClick('work'); setMobileMenuOpen(false); }}
+            onClick={() => { onPageChange('services'); setMobileMenuOpen(false); }}
             className="block w-full text-left py-2 font-semibold text-gray-700 hover:text-primary"
           >
-            Our Real Work
+            Services
           </button>
           <button 
             type="button"
-            onClick={() => { onSectionClick('advantage'); setMobileMenuOpen(false); }}
+            onClick={() => { onPageChange('about'); setMobileMenuOpen(false); }}
             className="block w-full text-left py-2 font-semibold text-gray-700 hover:text-primary"
           >
-            The Inbyo Tech Advantage
+            About Us
           </button>
           <button 
             type="button"
-            onClick={() => { onSectionClick('system-monitor'); setMobileMenuOpen(false); }}
+            onClick={() => { onPageChange('blog'); setMobileMenuOpen(false); }}
             className="block w-full text-left py-2 font-semibold text-gray-700 hover:text-primary"
           >
-            Live Monitor Dashboard
+            Blog
           </button>
           <button 
             type="button"
-            onClick={() => { onContactClick(); setMobileMenuOpen(false); }}
+            onClick={() => { onPageChange('contact'); setMobileMenuOpen(false); }}
             className="block w-full text-center bg-primary text-white py-3 rounded font-bold"
           >
-            Contact Us Now
+            Contact
           </button>
         </div>
       )}

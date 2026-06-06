@@ -15,12 +15,14 @@ import ServicesPage from './pages/ServicesPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import BlogPage from './pages/BlogPage';
+import BlogDetailPage from './pages/BlogDetailPage';
 import { HERO_BG } from './data';
 import { Sparkles, Eye, EyeOff } from 'lucide-react';
 
 export default function App() {
   const [isSchedulerOpen, setIsSchedulerOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState<'home' | 'services' | 'about' | 'contact' | 'blog'>('home');
+  const [selectedBlogSlug, setSelectedBlogSlug] = useState<string | null>(null);
   
   // Custom high-tech ambient mouse glowing trace tracking state variables
   const [useGlowTrace, setUseGlowTrace] = useState(true);
@@ -221,7 +223,20 @@ export default function App() {
         {currentPage === 'services' && <ServicesPage />}
         {currentPage === 'about' && <AboutPage />}
         {currentPage === 'contact' && <ContactPage />}
-        {currentPage === 'blog' && <BlogPage />}
+        {currentPage === 'blog' && !selectedBlogSlug && (
+          <BlogPage onBlogSelect={(slug) => setSelectedBlogSlug(slug)} />
+        )}
+        {currentPage === 'blog' && selectedBlogSlug && (
+          <BlogDetailPage 
+            slug={selectedBlogSlug} 
+            onBack={() => {
+              setSelectedBlogSlug(null);
+              window.scrollTo({ top: 0 });
+            }} 
+            onContactClick={() => setIsSchedulerOpen(true)}
+            onSelectBlog={(slug) => setSelectedBlogSlug(slug)}
+          />
+        )}
       </main>
 
       {/* FOOTER & LOCATIONS CONSOLE MAPS */}
@@ -229,7 +244,10 @@ export default function App() {
         onContactClick={() => setIsSchedulerOpen(true)}
         onSectionClick={handleSectionScroll}
         currentPage={currentPage}
-        onPageChange={setCurrentPage}
+        onPageChange={(page) => {
+          setCurrentPage(page as any);
+          if (page !== 'blog') setSelectedBlogSlug(null);
+        }}
       />
 
       {/* INTAKE CONSULTING SCHEDULE FORM OVERLAY */}
